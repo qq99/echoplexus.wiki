@@ -4,6 +4,14 @@ In both client and server, there should be a global `Channels` object available.
 
 `Channel` objects represent a public or private channel.  They are queried for their public or private status upon creation on the server.  If `channel.clients.length` is 0, then we can remove this channel from `Channels`.
 
+`Channel` fields include:
+  - name
+  - namespace
+  - `clients`
+  - ...
+
+*Any authentication is queried via the `channel.name`*.  Any events are created in the fashion of: `"my:custom:event:" + channel.name + ":" + channel.namespace`  For `ChatServer`, channel.namespace is not relevant and can be blank (since there is not yet a concept of subchannels).  For `DrawServer` or `CodeServer`, namespaces are important as they are essentially subchannels.  Conceptually, they can also be thought of as 'files'.  `CodeServer` currently has 2 namespaces, one for HTML and one for JS.  It could be extended to have a deeper namespace, "file1:js" and "file1:html", and so on, for multiple files and REPLs.
+
 The client can attempt to build up a list of channels, and the server can send a (paginated?) list of all active public channels to the client upon join.
 
 `Client` stores things like:
