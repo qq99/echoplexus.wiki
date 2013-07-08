@@ -1,4 +1,4 @@
-# Federation
+# Federation Protocol Planning
 
 To be a truly robust and scalable service, echoplexus needs to be able to federate messages _at least_ to other instances of echoplexus.  This page outlines a proposed plan to bring it to the project, outlining potential pitfalls.
 
