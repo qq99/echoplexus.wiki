@@ -24,7 +24,21 @@ Require each client to keep a set of logs as they see fit (or potentially for so
 
 ## Editing Sent Messages
 
-Perhaps only possible to rectify with some signature verification scheme
+*Problem 1*:
+
+If an edit is performed but all peers don't receive it, we'd encounter a failure of chatlog integrity verification when pulling chatlogs.
+
+*Solution 1*:
+
+Change edit to become an operation performed by the client system.  Client system receives an event that is designated as an edit, and must choose whether to apply it to their local history or display it as chat message containing `/edit #3939 foo`.  Thus, the edit operation decouples directly from chatlog verification but now extra care must be taken while verifying (as different clients have different sets of chatlogs, and so may be unable to verify a full batch).
+
+*Problem 2*:
+
+Related to the _Identity_ problem above.  Currently, editing is a centralized action and the user must be properly identified to edit across sessions.
+
+*Solution 2*:
+
+Perhaps it's only possible to rectify this with some signature verification scheme.  The client can receive the edit operation, compare signatures with the old message and the proposed edit, and continue applying the edit as described in solution 1.
 
 ## Private Channels
 
