@@ -24,7 +24,7 @@ Require each client to keep a set of logs as they see fit (or potentially for so
 
 ## Editing Sent Messages
 
-~towrite
+Perhaps only possible to rectify with some signature verification scheme
 
 ## Private Channels
 
