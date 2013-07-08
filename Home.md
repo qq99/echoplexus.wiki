@@ -6,4 +6,4 @@ Welcome to the echoplexus wiki!
 
 [Federation](https://github.com/qq99/echoplexus/wiki/Federation)
 
-[Federation Problems & Solutions](https://github.com/qq99/echoplexus/wiki/Federation-Problems-Solutions)
+[Federation Problems & Solutions](https://github.com/qq99/echoplexus/wiki/Federation-Problems-&-Solutions)
