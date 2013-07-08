@@ -5,3 +5,5 @@ Welcome to the echoplexus wiki!
 [Project Architecture](https://github.com/qq99/echoplexus/wiki/Project-Architecture)
 
 [Federation](https://github.com/qq99/echoplexus/wiki/Federation)
+
+[Federation Problems & Solutions](https://github.com/qq99/echoplexus/wiki/Federation-Problems-Solutions)
