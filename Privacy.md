@@ -2,7 +2,7 @@
 
 ### History
 
-In echoplexus 0.2.1, private channels rely on the knowledge of a shared secret amongst the visitors to the channel.  This secret is then transmitted, run through pbkdf2, and the resulting derived key is compared with value stored in redis.  So, we have the unfortunate case where the shared key is sent over the wire (although never stored permanently).  This must be improved.
+In echoplexus 0.2.1, private channels rely on the knowledge of a shared secret amongst the visitors to the channel.  This secret is then transmitted, run through pbkdf2, and the resulting derived key is compared with value stored in redis.  So, we have the unfortunate case where the shared key is sent over the wire (although never stored permanently).  The channels are only private insofar as the authentication required this shared secret.  This leaves the server log incredibly vulnerable, and this must be improved.
 
 ### Going forward
 
