@@ -14,6 +14,10 @@ When `Alice` wishes to make a channel private, the following scheme might be use
 2. The client takes a **good** source of random bytes (call it `P`), encrypts it using `S`, resulting in ciphertext `C`.  `Alice` then sends `C` and `P` to the server, and the server stores it indefinitely.  The channel is marked private, and no secret was shared with the server.
 3. When `Bob` attempts to join the channel, the server notifies him that the channel is private.  It provides him with a challenge: can you decrypt `C` and give me `P`?  If `Bob` knows `S`, then he can do that.  `Bob` isn't ever broadcast to until he's proven he knows the secret.  They've now accomplished an encrypted link via `S`, and can continue emitting events as usual.
 
+#### What about whispers?
+
+Whispers are performed partially by the client -- before sending, the client designates to whom the whisper is intended to be received by (in ciphertext) as well as the whisper body (in ciphertext).  The server in question can then attempt to send the whisper to the user who's cipernick matches the target, so nothing needs to change.
+
 #### What about federation?
 
 If other servers were to track the private status of channels, the worst they could do is alter either `C` or `P`, which would tip off the joiner that something is up.  But, we cannot guarantee other servers will reliably store `C` and `P`.  So perhaps, the private status of a particular channel will cause it to become impossible to partake in federation and become a detached island.  It seems like an acceptable compromise to need to specify the host echoplexus along with the channel name, when attempting to join a private channel.
