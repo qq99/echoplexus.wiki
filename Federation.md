@@ -31,11 +31,13 @@ We'll use `A` and `B` to represent 2 server instances.
         - `B` adds `A` (reciprocation of the above)
       - if unsuccessful, they try again, backing off the attempts if they encounter more failures
   - to keep `B` out:
-    - `A` responds with a nack
+    - `A` responds with a nack.  `A` can optionally recommend another echoplexus to connect to if `A` is over load capacity
 
 ### Relay
 
 `A` and `B` maintain a list of echoplexi that they will forward requests to.  For forwarding, a distinction must be made from `origin` and `foreign` events.  An `origin` event is anything sent directly by the direct peer of the server.  A `foreign` event is anything that was relayed by another echoplexus.
+
+For robustness, a central wheel & spoke model should be avoided -- we wouldn't want the center echoplexus to go down and completely island all the others
 
 #### Relay Process (wrt Sender)
 
@@ -43,6 +45,8 @@ We'll use `A` and `B` to represent 2 server instances.
 2. `A` does the normal stuff; broadcast the message to all of his direct peers
 3. `A` also adds the event data in its entirety to a FIFO queue, the `infoflow`, a list of things to be sent to all of `A`'s server peers
 4. `A` periodically (<500ms or less) flushes this queue (or some number of items up to a sensible (negotiated?) maximum from this queue) by broadcasting to each direct peer
+
+A max `TTL`-type value should be included so that a broadcast loop isn't encountered.
 
 #### Relay Process (wrt Receiver)
 
