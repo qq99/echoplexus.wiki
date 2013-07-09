@@ -1,0 +1,23 @@
+## Private Channels
+
+### History
+
+In echoplexus 0.2.1, private channels rely on the knowledge of a shared secret amongst the visitors to the channel.  This secret is then transmitted, run through pbkdf2, and the resulting derived key is compared with value stored in redis.  So, we have the unfortunate case where the shared key is sent over the wire (although never stored permanently).  This must be improved.
+
+### Going forward
+
+Going forward, for the simplest implementation of private channels, symmetric key crypto should be used.  Users should confer through some side-channel to share this secret, hereafter referred to as `S`.
+
+When `Alice` wishes to make a channel private, the following scheme might be used:
+
+1. `Alice` types in `/private S` into her chat bar.  Other more GUI-friendly mechanisms may be exposed.
+2. The client takes a **good** source of random bytes (call it `P`), encrypts it using `S`, resulting in ciphertext `C`.  `Alice` then sends `C` and `P` to the server, and the server stores it indefinitely.  The channel is marked private, and no secret was shared with the server.
+3. When `Bob` attempts to join the channel, the server notifies him that the channel is private.  It provides him with a challenge: can you decrypt `C` and give me `P`?  If `Bob` knows `S`, then he can do that.  `Bob` isn't ever broadcast to until he's proven he knows the secret.  They've now accomplished an encrypted link via `S`, and can continue emitting events as usual.
+
+#### What about federation?
+
+If other servers were to track the private status of channels, the worst they could do is alter either `C` or `P`, which would tip off the joiner that something is up.  But, we cannot guarantee other servers will reliably store `C` and `P`.  So perhaps, the private status of a particular channel will cause it to become impossible to partake in federation and become a detached island.  It seems like an acceptable compromise to need to specify the host echoplexus along with the channel name, when attempting to join a private channel.
+
+### Even further forward
+
+TBA
