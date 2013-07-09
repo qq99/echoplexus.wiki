@@ -26,4 +26,4 @@ If other servers were to track the private status of channels, the worst they co
 
 ### Even further forward
 
-TBA
+Multi-party DH and key re-negotiation on /join and /part for highly secure and throwaway channels - probably not at all feasible to support any kind of chatlog pulling for such a scheme due to the high volume of keys / problems syncing the keys across browsers
