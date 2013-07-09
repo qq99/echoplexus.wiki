@@ -27,3 +27,5 @@ If other servers were to track the private status of channels, the worst they co
 ### Even further forward
 
 Multi-party DH and key re-negotiation on /join and /part for highly secure and throwaway channels - probably not at all feasible to support any kind of chatlog pulling for such a scheme due to the high volume of keys / problems syncing the keys across browsers
+
+`<sarnold> qq99: you could just DH between (server, client), and have server re-encrypt all messages to all the other keys...` : this might get us some level of easy OTR without needing to use the possibly more complicated/frail multi-party DH, as long as we trust the server
