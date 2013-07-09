@@ -16,7 +16,7 @@ When `Alice` wishes to make a channel private, the following scheme might be use
 
 #### What about whispers?
 
-Whispers are performed partially by the client -- before sending, the client designates to whom the whisper is intended to be received by (in ciphertext) as well as the whisper body (in ciphertext).  The server in question can then attempt to send the whisper to the user who's cipernick matches the target, so nothing needs to change.
+Whispers are performed partially by the client -- before sending, the client designates to whom the whisper is intended to be received by (in ciphertext) as well as the whisper body (in ciphertext).  The server in question can then attempt to send the whisper to the user who's cipernick matches the target, so nothing _needs_ to change in terms of routing.  In the future, it may be nice to negotiate another set of keys amongst the two whispering for an encrypted channel that was robust against nick collisions.
 
 #### What about federation?
 
