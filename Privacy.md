@@ -8,6 +8,8 @@ In echoplexus 0.2.1, private channels rely on the knowledge of a shared secret a
 
 Going forward, for the simplest implementation of private channels, symmetric key crypto should be used.  Users should confer through some side-channel to share this secret, hereafter referred to as `S`.
 
+#### Authentication
+
 When `Alice` wishes to make a channel private, the following scheme might be used:
 
 1. `Alice` types in `/private S` into her chat bar.  Other more GUI-friendly mechanisms may be exposed.
