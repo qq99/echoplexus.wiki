@@ -12,7 +12,13 @@ When `Alice` wishes to make a channel private, the following scheme might be use
 
 1. `Alice` types in `/private S` into her chat bar.  Other more GUI-friendly mechanisms may be exposed.
 2. The client takes a **good** source of random bytes (call it `P`), encrypts it using `S`, resulting in ciphertext `C`.  `Alice` then sends `C` and `P` to the server, and the server stores it indefinitely.  The channel is marked private, and no secret was shared with the server.
-3. When `Bob` attempts to join the channel, the server notifies him that the channel is private.  It provides him with a challenge: can you decrypt `C` and give me `P`?  If `Bob` knows `S`, then he can do that.  `Bob` isn't ever broadcast to until he's proven he knows the secret.  They've now accomplished an encrypted link via `S`, and can continue emitting events as usual.
+3. When `Bob` attempts to join the channel, the server notifies him that the channel is private.  It provides him with a challenge: can you decrypt `C` and give me `P`?  If `Bob` knows `S`, then he can do that.  `Bob` isn't ever broadcast to until he's proven he knows the secret.
+
+This accomplishes a fairly difficult challenge for basic authentication.
+
+#### What about chat messages?
+
+256-bit AES will be used, along with a shared secret.  If the user toggles on encryption, then ideally everything they do from there out should be encrypted.  While it's fine and good to have a good authentication scheme, it's better if the server never knows any sensitive data (or at least, parts of it).  Thus, another password, different than the authentication /password, is used to encrypt the chats without giving the server 1 ciphertext<->plaintext example mapping.
 
 #### What about whispers?
 
