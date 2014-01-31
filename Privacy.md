@@ -18,11 +18,11 @@ When `Alice` wishes to make a channel private, the following scheme might be use
 
 This accomplishes a fairly difficult challenge for basic authentication.
 
-#### What about chat messages? (implemented in `preview` for `0.3.0`)
+#### What about chat messages? (implemented in `0.2.2`)
 
-256-bit AES will be used, along with a shared secret.  If the user toggles on encryption, then ideally everything they do from there out should be encrypted.  While it's fine and good to have a good authentication scheme, it's better if the server never knows any sensitive data (or at least, parts of it).  Thus, another password, different than the authentication /password, is used to encrypt the chats without giving the server 1 ciphertext<->plaintext example mapping.
+256-bit AES will be used, along with a shared secret.  If the user toggles on encryption, then ideally everything they do from there out should be encrypted.  While it's fine and good to have a good authentication scheme, it's better if the server never knows any sensitive data (or at least, parts of it).  Thus, another shared secret password, different than the channel /password, is used to encrypt the chats without giving the server 1 ciphertext<->plaintext example mapping.
 
-#### What about whispers? (implemented in `preview` for `0.3.0`)
+#### What about whispers? (implemented in `0.2.2`)
 
 Whispers are performed partially by the client -- before sending, the client designates to whom the whisper is intended to be received by (in ciphertext) as well as the whisper body (in ciphertext).  The server in question can then attempt to send the whisper to the user who's cipernick matches the target, so nothing needs to change immediately in terms of routing.
 
