@@ -8,15 +8,20 @@ In echoplexus 0.2.1, private channels rely on the knowledge of a shared secret a
 
 Going forward, for the simplest implementation of private channels, symmetric key crypto should be used.  Users should confer through some side-channel to share this secret, hereafter referred to as `S`.
 
-#### Authentication
+#### Authentication / Identity
+
+In echoplexus, a shared secret is used for authentication.
 
 When `Alice` wishes to make a channel private, the following scheme might be used:
 
 1. `Alice` types in `/private S` into her chat bar.  Other more GUI-friendly mechanisms may be exposed.
-2. The client takes a **good** source of random bytes (call it `P`), encrypts it using `S`, resulting in ciphertext `C`.  `Alice` then sends `C` and `P` to the server, and the server stores it indefinitely.  The channel is marked private, and no secret was shared with the server.
-3. When `Bob` attempts to join the channel, the server notifies him that the channel is private.  It provides him with a challenge: can you decrypt `C` and give me `P`?  If `Bob` knows `S`, then he can do that.  `Bob` isn't ever broadcast to until he's proven he knows the secret.
+2. This is sent to the server, and `pbkdf2`d with a good salt of random bytes.  The result is stored on the server.
+3. `Bob` wishes to join the channel.  He types `/password S` (or at the moment, enters the password into the modal telling him that the channel is private).
+4. A similar check as step 2 is performed, and if `Bob`'s result matches what `Alice` originally typed, he's allowed to join the channel.
 
-This accomplishes a fairly difficult challenge for basic authentication.
+After the initial authentication, the server generates an expiring token.  Any future attempts to join the private channel use this token instead of the password to eliminate the need to store secrets anywhere.  
+
+Identity happens in much the same ways as the steps above, but for obvious reasons, the secret is not shared.
 
 #### What about chat messages? (implemented in `0.2.2`)
 
